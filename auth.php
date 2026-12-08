@@ -70,9 +70,7 @@ include 'includes/header.php';
                         Masuk
                     </button>
                 </div>
-                <p class="text-xs text-gray-400 text-center pt-2">
-                    Akun demo: <span class="font-mono text-gray-600">rajawali@matchup.id</span> · sandi: <span class="font-mono text-gray-600">password</span>
-                </p>
+               
             </form>
         <?php else: ?>
             <!-- Form Daftar Akun Tim -->
