@@ -192,11 +192,6 @@ include 'includes/header.php';
                                 <a href="match_edit.php?id=<?= $match['id'] ?>" class="text-center py-2.5 rounded-xl border border-gray-300 hover:bg-gray-50 text-gray-800 font-bold text-xs transition">
                                     Edit Jadwal
                                 </a>
-                               <?php if ($match['status'] === 'OPEN'): ?>
-                            <div class="grid grid-cols-2 gap-2.5 pt-1">
-                                <a href="match_edit.php?id=<?= $match['id'] ?>" class="text-center py-2.5 rounded-xl border border-gray-300 hover:bg-gray-50 text-gray-800 font-bold text-xs transition">
-                                    Edit Jadwal
-                                </a>
                                 <button type="button"
                                     onclick="openDeleteModal(<?= $match['id'] ?>, '<?= htmlspecialchars(addslashes($match['sport'] . ' - ' . $match['venue_name'])) ?>')"
                                     class="w-full py-2.5 rounded-xl border border-red-200 bg-red-50 hover:bg-red-100 text-red-700 font-bold text-xs transition">
@@ -204,8 +199,7 @@ include 'includes/header.php';
                                 </button>
                             </div>
                         <?php endif; ?>
-                            </div>
-                        <?php endif; ?>
+                     
                     </div>
                 <?php elseif (!isset($_SESSION['team_id'])): ?>
                     <div class="text-center py-2">
