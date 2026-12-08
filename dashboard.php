@@ -218,13 +218,14 @@ include 'includes/header.php';
                             <a href="match_edit.php?id=<?= $m['id'] ?>" class="text-xs font-bold border border-gray-300 px-3.5 py-2 rounded-xl hover:bg-gray-50">
                                 Edit
                             </a>
-                            <form action="actions/match_delete.php" method="POST" onsubmit="return confirm('Hapus jadwal tantangan ini?');">
-                                <input type="hidden" name="match_id" value="<?= $m['id'] ?>">
-                                <button type="submit" class="text-xs font-bold border border-red-200 bg-red-50 text-red-700 px-3.5 py-2 rounded-xl hover:bg-red-100">
-                                    Hapus
-                                </button>
-                            </form>
+                            
+                            <button type="button"
+                                onclick="openDeleteModal(<?= $m['id'] ?>, '<?= htmlspecialchars(addslashes($m['sport'] . ' - ' . $m['venue_name'])) ?>')"
+                                class="text-xs font-bold border border-red-200 bg-red-50 text-red-700 px-3.5 py-2 rounded-xl hover:bg-red-100 transition">
+                                Hapus
+                            </button>
                         <?php endif; ?>
+                        
                     </div>
                 </div>
                 <?php endforeach; ?>

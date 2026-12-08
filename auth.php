@@ -70,7 +70,9 @@ include 'includes/header.php';
                         Masuk
                     </button>
                 </div>
-               
+                <p class="text-xs text-gray-400 text-center pt-2">
+                    Akun demo: <span class="font-mono text-gray-600">rajawali@matchup.id</span> · sandi: <span class="font-mono text-gray-600">password</span>
+                </p>
             </form>
         <?php else: ?>
             <!-- Form Daftar Akun Tim -->
@@ -103,22 +105,29 @@ include 'includes/header.php';
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label class="block text-xs font-bold text-gray-800 mb-1.5">Kategori</label>
-                        <select name="category" class="w-full px-3 py-2.5 border border-gray-300 rounded-xl text-sm bg-white focus:outline-none focus:border-forest">
+                        <select name="category" id="regCategorySelect" onchange="updateRegisterSports()"
+                            class="w-full px-3 py-2.5 border border-gray-300 rounded-xl text-sm bg-white focus:outline-none focus:border-forest">
                             <option value="Olahraga">Olahraga</option>
                             <option value="Esport">Esport</option>
                         </select>
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-gray-800 mb-1.5">Cabang olahraga / game</label>
-                        <input type="text" name="sport" required placeholder="Futsal"
-                            class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:border-forest">
+                        <label id="regSportLabel" class="block text-xs font-bold text-gray-800 mb-1.5">Cabang olahraga</label>
+                        <select name="sport" id="regSportSelect" required
+                            class="w-full px-3 py-2.5 border border-gray-300 rounded-xl text-sm bg-white focus:outline-none focus:border-forest">
+                            <option value="Futsal">Futsal</option>
+                            <option value="Mini Soccer">Mini Soccer</option>
+                            <option value="Basket">Basket</option>
+                            <option value="Bulu Tangkis">Bulu Tangkis</option>
+                            <option value="Padel">Padel</option>
+                        </select>
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label class="block text-xs font-bold text-gray-800 mb-1.5">Kota / area</label>
-                        <input type="text" name="city" required placeholder="Bandung"
+                        <input type="text" name="city" id="regCityInput" required placeholder="Bandung"
                             class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl text-sm focus:outline-none focus:border-forest">
                     </div>
                     <div>
@@ -147,5 +156,35 @@ include 'includes/header.php';
         <?php endif; ?>
     </div>
 </main>
+
+<script>
+const regSportsOptions = {
+    Olahraga: ['Futsal', 'Mini Soccer', 'Basket', 'Bulu Tangkis', 'Padel'],
+    Esport: ['Mobile Legends', 'Valorant', 'PUBG Mobile', 'eFootball', 'Dota 2']
+};
+
+function updateRegisterSports() {
+    const cat = document.getElementById('regCategorySelect').value;
+    const sportSelect = document.getElementById('regSportSelect');
+    const sportLabel = document.getElementById('regSportLabel');
+    const cityInput = document.getElementById('regCityInput');
+
+    sportSelect.innerHTML = regSportsOptions[cat]
+        .map(s => `<option value="${s}">${s}</option>`)
+        .join('');
+
+    if (cat === 'Esport') {
+        sportLabel.innerText = 'Judul game';
+        if (cityInput.value === '') {
+            cityInput.value = 'Online';
+        }
+    } else {
+        sportLabel.innerText = 'Cabang olahraga';
+        if (cityInput.value === 'Online') {
+            cityInput.value = '';
+        }
+    }
+}
+</script>
 
 <?php include 'includes/footer.php'; ?>
